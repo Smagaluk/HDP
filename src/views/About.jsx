@@ -155,13 +155,13 @@ export default function About() {
               <h2 className="text-3xl lg:text-4xl font-medium tracking-tight text-[#070707] mb-8">
                 The way we work.
               </h2>
-              <div className="aspect-[16/10.35] w-full max-w-4xl mx-auto overflow-hidden rounded-lg">
+              <div className="aspect-[100/41.89] w-full max-w-4xl mx-auto overflow-hidden rounded-lg">
                 <iframe
-                  src="https://player.vimeo.com/video/917642924?badge=0&autopause=0&player_id=0&app_id=58479"
+                  src="https://player.vimeo.com/video/1174888156?badge=0&autopause=0&player_id=0&app_id=58479"
                   frameBorder="0"
-                  allow="autoplay; fullscreen; picture-in-picture; clipboard-write"
+                  allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
                   allowFullScreen
-                  title="2024 Factory Yards Project Overview"
+                  title="HDP - Factory Yards"
                   className="w-full h-full"
                 />
               </div>
