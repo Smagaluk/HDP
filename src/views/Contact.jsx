@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -15,23 +15,47 @@ export default function Contact() {
     email: '',
     company: '',
     interest: '',
-    message: ''
+    message: '',
+    website: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [error, setError] = useState('');
+  const submissionId = useRef(null);
+  const inFlight = useRef(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (inFlight.current) return;
+    inFlight.current = true;
     setIsSubmitting(true);
-    
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    
-    setIsSubmitting(false);
-    setIsSubmitted(true);
+    setError('');
+
+    const fallback = 'We could not send your message. Please try again or email us directly.';
+    try {
+      submissionId.current ||= crypto.randomUUID();
+      const result = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...formData, submissionId: submissionId.current }),
+      });
+      const confirmation = await result.json().catch(() => null);
+      if (!result.ok || confirmation?.ok !== true) {
+        setError(typeof confirmation?.error === 'string' ? confirmation.error : fallback);
+        return;
+      }
+      setIsSubmitted(true);
+    } catch {
+      setError(fallback);
+    } finally {
+      inFlight.current = false;
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (field, value) => {
+    submissionId.current = null;
+    setError('');
     setFormData(prev => ({ ...prev, [field]: value }));
   };
 
@@ -73,110 +97,144 @@ export default function Contact() {
                 transition={{ duration: 0.6, delay: 0.2 }}
               >
                 {isSubmitted ? (
-                  <div className="text-center py-16 px-8 bg-[#F3F2ED]">
+                  <div className="text-center py-16 px-8 bg-[#F3F2ED]" role="status">
                     <CheckCircle className="w-16 h-16 text-green-600 mx-auto mb-6" />
                     <h2 className="text-2xl font-medium text-[#070707] mb-4">
                       Thank you for reaching out.
                     </h2>
                     <p className="text-[#474E5E] max-w-md mx-auto">
-                      We've received your message and will respond within 1-2 business days.
+                      Your message has been sent. We will respond within 1-2 business days.
                     </p>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="space-y-8">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      <div>
-                        <Label htmlFor="name" className="text-sm font-medium text-[#070707]">
-                          Name *
-                        </Label>
+                  <form onSubmit={handleSubmit}>
+                    <fieldset disabled={isSubmitting} className="space-y-8">
+                      <div className="sr-only" aria-hidden="true">
+                        <Label htmlFor="website">Leave this field blank</Label>
                         <Input
-                          id="name"
+                          id="website"
+                          name="website"
+                          tabIndex={-1}
+                          autoComplete="off"
+                          value={formData.website}
+                          onChange={(e) => handleChange('website', e.target.value)}
+                        />
+                      </div>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                          <Label htmlFor="name" className="text-sm font-medium text-[#070707]">
+                            Name *
+                          </Label>
+                          <Input
+                            id="name"
+                            name="name"
+                            autoComplete="name"
+                            maxLength={120}
+                            required
+                            value={formData.name}
+                            onChange={(e) => handleChange('name', e.target.value)}
+                            className="mt-2 border-[#474E5E]/30 focus:border-[#1B2944] focus:ring-[#1B2944]"
+                            placeholder="Your name"
+                          />
+                        </div>
+                        <div>
+                          <Label htmlFor="email" className="text-sm font-medium text-[#070707]">
+                            Email *
+                          </Label>
+                          <Input
+                            id="email"
+                            name="email"
+                            autoComplete="email"
+                            maxLength={254}
+                            type="email"
+                            required
+                            value={formData.email}
+                            onChange={(e) => handleChange('email', e.target.value)}
+                            className="mt-2 border-[#474E5E]/30 focus:border-[#1B2944] focus:ring-[#1B2944]"
+                            placeholder="your@email.com"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                          <Label htmlFor="company" className="text-sm font-medium text-[#070707]">
+                            Company / Organization
+                          </Label>
+                          <Input
+                            id="company"
+                            name="company"
+                            autoComplete="organization"
+                            maxLength={150}
+                            value={formData.company}
+                            onChange={(e) => handleChange('company', e.target.value)}
+                            className="mt-2 border-[#474E5E]/30 focus:border-[#1B2944] focus:ring-[#1B2944]"
+                            placeholder="Your organization"
+                          />
+                        </div>
+                        <div>
+                          <Label htmlFor="interest" className="text-sm font-medium text-[#070707]">
+                            Area of Interest
+                          </Label>
+                          <Select
+                            disabled={isSubmitting}
+                            value={formData.interest}
+                            onValueChange={(value) => handleChange('interest', value)}
+                          >
+                            <SelectTrigger id="interest" className="mt-2 border-[#474E5E]/30">
+                              <SelectValue placeholder="Select an option" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="investment">Investment Partnership</SelectItem>
+                              <SelectItem value="development">Development Opportunity</SelectItem>
+                              <SelectItem value="municipal">Municipal Partnership</SelectItem>
+                              <SelectItem value="general">General Inquiry</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      </div>
+
+                      <div>
+                        <Label htmlFor="message" className="text-sm font-medium text-[#070707]">
+                          Message *
+                        </Label>
+                        <Textarea
+                          id="message"
+                          name="message"
+                          maxLength={5000}
                           required
-                          value={formData.name}
-                          onChange={(e) => handleChange('name', e.target.value)}
-                          className="mt-2 border-[#474E5E]/30 focus:border-[#1B2944] focus:ring-[#1B2944]"
-                          placeholder="Your name"
+                          rows={6}
+                          value={formData.message}
+                          onChange={(e) => handleChange('message', e.target.value)}
+                          className="mt-2 border-[#474E5E]/30 focus:border-[#1B2944] focus:ring-[#1B2944] resize-none"
+                          placeholder="Tell us about your inquiry..."
                         />
                       </div>
-                      <div>
-                        <Label htmlFor="email" className="text-sm font-medium text-[#070707]">
-                          Email *
-                        </Label>
-                        <Input
-                          id="email"
-                          type="email"
-                          required
-                          value={formData.email}
-                          onChange={(e) => handleChange('email', e.target.value)}
-                          className="mt-2 border-[#474E5E]/30 focus:border-[#1B2944] focus:ring-[#1B2944]"
-                          placeholder="your@email.com"
-                        />
-                      </div>
-                    </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      <div>
-                        <Label htmlFor="company" className="text-sm font-medium text-[#070707]">
-                          Company / Organization
-                        </Label>
-                        <Input
-                          id="company"
-                          value={formData.company}
-                          onChange={(e) => handleChange('company', e.target.value)}
-                          className="mt-2 border-[#474E5E]/30 focus:border-[#1B2944] focus:ring-[#1B2944]"
-                          placeholder="Your organization"
-                        />
-                      </div>
-                      <div>
-                        <Label htmlFor="interest" className="text-sm font-medium text-[#070707]">
-                          Area of Interest
-                        </Label>
-                        <Select
-                          value={formData.interest}
-                          onValueChange={(value) => handleChange('interest', value)}
-                        >
-                          <SelectTrigger className="mt-2 border-[#474E5E]/30">
-                            <SelectValue placeholder="Select an option" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="investment">Investment Partnership</SelectItem>
-                            <SelectItem value="development">Development Opportunity</SelectItem>
-                            <SelectItem value="municipal">Municipal Partnership</SelectItem>
-                            <SelectItem value="general">General Inquiry</SelectItem>
-                          </SelectContent>
-                        </Select>
-                      </div>
-                    </div>
-
-                    <div>
-                      <Label htmlFor="message" className="text-sm font-medium text-[#070707]">
-                        Message *
-                      </Label>
-                      <Textarea
-                        id="message"
-                        required
-                        rows={6}
-                        value={formData.message}
-                        onChange={(e) => handleChange('message', e.target.value)}
-                        className="mt-2 border-[#474E5E]/30 focus:border-[#1B2944] focus:ring-[#1B2944] resize-none"
-                        placeholder="Tell us about your inquiry..."
-                      />
-                    </div>
-
-                    <Button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="w-full md:w-auto px-8 py-4 bg-[#1B2944] hover:bg-[#070707] text-white font-medium h-auto"
-                    >
-                      {isSubmitting ? (
-                        'Sending...'
-                      ) : (
-                        <>
-                          Send Message
-                          <Send className="ml-2 w-4 h-4" />
-                        </>
+                      {error && (
+                        <div role="alert" className="border border-red-200 bg-red-50 p-4 text-sm text-red-900">
+                          <p>{error}</p>
+                          <a href="mailto:info@hrtgdev.com" className="mt-2 inline-block font-medium underline">
+                            Email info@hrtgdev.com directly
+                          </a>
+                        </div>
                       )}
-                    </Button>
+
+                      <Button
+                        type="submit"
+                        disabled={isSubmitting}
+                        className="w-full md:w-auto px-8 py-4 bg-[#1B2944] hover:bg-[#070707] text-white font-medium h-auto"
+                      >
+                        {isSubmitting ? (
+                          'Sending...'
+                        ) : (
+                          <>
+                            Send Message
+                            <Send className="ml-2 w-4 h-4" />
+                          </>
+                        )}
+                      </Button>
+                    </fieldset>
                   </form>
                 )}
               </motion.div>
