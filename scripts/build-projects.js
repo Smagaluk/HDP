@@ -50,6 +50,7 @@ function build() {
   const slugOrder = [
     'factory-yards',
     'the-amo',
+    'plumbrook-greens',
     'FYNC',
     'avery',
     'FYSC',

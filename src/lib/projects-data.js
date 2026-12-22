@@ -13,6 +13,7 @@ const jsonPath = path.join(root, 'public', 'projects.json');
 const SLUG_ORDER = [
   'factory-yards',
   'the-amo',
+  'plumbrook-greens',
   'FYNC',
   'avery',
   'FYSC',

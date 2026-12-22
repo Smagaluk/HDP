@@ -63,6 +63,39 @@
   },
   {
     "id": 3,
+    "name": "Plumbrook Greens",
+    "slug": "plumbrook-greens",
+    "location": "Sterling Heights, MI",
+    "status": "Stabilized",
+    "project_type": "Multifamily",
+    "overview": "Plumbrook Greens is an established townhome community at 38227 Schoenherr Road in Sterling Heights, Michigan, featuring spacious two-bedroom residences, attached garages, and landscaped grounds adjacent to a golf course. Originally constructed in 2003, the community is well positioned within Metro Detroit, with convenient access to major employment centers, retail destinations, and local amenities. Heritage Development Partners acquired 43 residences within the 48-unit condominium community in 2026.",
+    "investment_thesis": "The acquisition reflects Heritage Development Partners' strategy of investing in established, income-producing multifamily properties in desirable Midwest markets. Through integrated property and condominium association management, targeted improvements during unit turnover, and disciplined operations, HDP seeks to enhance the resident experience while preserving and growing long-term asset value.",
+    "highlights": [
+      "43 acquired townhomes within a 48-unit condominium community",
+      "53,750 square feet of net rentable area across the acquired residences",
+      "Six-building community with 80,994 square feet of gross building area on 5.26 acres",
+      "Two-bedroom, 1.5-bath residences averaging 1,250 square feet",
+      "Attached garages and landscaped grounds adjacent to a golf course",
+      "Integrated property and association management through Heritage Property Management Services"
+    ],
+    "square_feet": "53,750 sqft (net rentable)",
+    "units": "43 units",
+    "year": "2026",
+    "featured": false,
+    "image_url": "/images/projects/plumbrook-greens/PG24.jpg",
+    "gallery_images": [
+      "/images/projects/plumbrook-greens/PG24.jpg",
+      "/images/projects/plumbrook-greens/PG23.jpg",
+      "/images/projects/plumbrook-greens/PG20.jpg",
+      "/images/projects/plumbrook-greens/PG25.jpg",
+      "/images/projects/plumbrook-greens/PG3.jpg",
+      "/images/projects/plumbrook-greens/PG4.jpg",
+      "/images/projects/plumbrook-greens/PG10.jpg",
+      "/images/projects/plumbrook-greens/PG28.jpg"
+    ]
+  },
+  {
+    "id": 4,
     "name": "Grand Rapids - Build-to-Suit",
     "slug": "FYNC",
     "location": "Grand Rapids, MI",
@@ -93,7 +126,7 @@
     ]
   },
   {
-    "id": 4,
+    "id": 5,
     "name": "Avery Place",
     "slug": "avery",
     "location": "Detroit, MI",
@@ -126,7 +159,7 @@
     ]
   },
   {
-    "id": 5,
+    "id": 6,
     "name": "Factory Yards - South Commercial",
     "slug": "FYSC",
     "location": "Grand Rapids, MI",
@@ -154,7 +187,7 @@
     ]
   },
   {
-    "id": 6,
+    "id": 7,
     "name": "The Kirkwood",
     "slug": "kwd",
     "location": "Detroit, MI",
@@ -182,7 +215,7 @@
     ]
   },
   {
-    "id": 7,
+    "id": 8,
     "name": "Factory Yards - Ground Up",
     "slug": "FYGU",
     "location": "Grand Rapids, MI",
@@ -206,7 +239,7 @@
     "gallery_images": []
   },
   {
-    "id": 8,
+    "id": 9,
     "name": "Edmund Place",
     "slug": "edmund",
     "location": "Detroit, MI",
@@ -244,7 +277,7 @@
     ]
   },
   {
-    "id": 9,
+    "id": 10,
     "name": "Milwaukee Condos",
     "slug": "milwaukee",
     "location": "Detroit, MI",
@@ -270,7 +303,7 @@
     ]
   },
   {
-    "id": 10,
+    "id": 11,
     "name": "38 Gibson",
     "slug": "Gibson",
     "location": "Cambridge, MA",
@@ -299,7 +332,7 @@
     ]
   },
   {
-    "id": 11,
+    "id": 12,
     "name": "19 Central",
     "slug": "19central",
     "location": "Somerville, MA",
@@ -326,7 +359,7 @@
     ]
   },
   {
-    "id": 12,
+    "id": 13,
     "name": "Gateways of Plymouth",
     "slug": "gateways",
     "location": "Plymouth, MI",
@@ -360,7 +393,7 @@
     ]
   },
   {
-    "id": 13,
+    "id": 14,
     "name": "Eastpointe Apartments",
     "slug": "eastpointe",
     "location": "Eastpointe, MI",
@@ -388,7 +421,7 @@
     ]
   },
   {
-    "id": 14,
+    "id": 15,
     "name": "Garden City Apartments",
     "slug": "gardencity",
     "location": "Garden City, MI",
@@ -420,7 +453,7 @@
     ]
   },
   {
-    "id": 15,
+    "id": 16,
     "name": "Northend Portfolio",
     "slug": "northend",
     "location": "Detroit, MI",
